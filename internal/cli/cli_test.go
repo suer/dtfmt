@@ -13,11 +13,11 @@ func TestRunTimestamp(t *testing.T) {
 		t.Fatalf("code = %d, want 0, stderr = %s", code, stderr.String())
 	}
 
-	var doc map[string]interface{}
+	var doc map[string]any
 	if err := json.Unmarshal(stdout.Bytes(), &doc); err != nil {
 		t.Fatalf("invalid JSON output: %v", err)
 	}
-	input, ok := doc["input"].(map[string]interface{})
+	input, ok := doc["input"].(map[string]any)
 	if !ok {
 		t.Fatalf("missing input field in %v", doc)
 	}
