@@ -26,8 +26,8 @@ type ValueTimes struct {
 }
 
 type Document struct {
-	Input InputInfo   `json:"input"`
-	Times interface{} `json:"times"`
+	Input InputInfo `json:"input"`
+	Times any       `json:"times"`
 }
 
 func Build(arg string, r input.Result) Document {
